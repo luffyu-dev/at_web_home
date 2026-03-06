@@ -18,11 +18,34 @@
 
     <!-- Banner区域 -->
     <section id="home" class="banner">
-      <div class="banner-slider">
-        <div class="banner-slide active">
+      <div class="banner-container">
+        <!-- 左侧二维码 -->
+        <div class="banner-left">
+          <div class="qr-card">
+            <img src="/image/logo/下载.png" alt="AT网球小程序二维码" />
+            <span class="qr-label">扫码查看</span>
+          </div>
+        </div>
+        <!-- 中间文字内容 -->
+        <div class="banner-center">
           <div class="banner-content">
-            <h1>专业网球服务平台</h1>
+            <h1>专业<span class="highlight">网球</span>服务平台</h1>
             <p>找教练、订场地、约球友，尽在AT网球</p>
+            <div class="banner-tags">
+              <span class="tag">🏆 赛事报名</span>
+              <span class="tag">🎾 场地预约</span>
+              <span class="tag">👨‍🏫 专业教练</span>
+            </div>
+          </div>
+        </div>
+        <!-- 右侧图片 -->
+        <div class="banner-right">
+          <div class="banner-images">
+            <div class="img-stack">
+              <img src="/image/sc/截屏2026-03-04 23.27.28.png" alt="小程序截图" class="phone-img img-1" />
+              <img src="/image/sc/截屏2026-03-04 23.27.19.png" alt="小程序截图" class="phone-img img-2" />
+              <img src="/image/sc/截屏2026-03-04 23.27.07.png" alt="小程序截图" class="phone-img img-3" />
+            </div>
           </div>
         </div>
       </div>
@@ -33,7 +56,7 @@
       <div class="container">
         <h2 class="section-title">核心服务</h2>
         <div class="service-grid">
-          <div v-for="service in services" :key="service.id" class="service-card">
+          <div v-for="service in services" :key="service.id" class="service-card" :class="{ featured: service.featured }">
             <div class="service-icon">{{ service.icon }}</div>
             <div class="service-name">{{ service.name }}</div>
             <div class="service-desc">{{ service.desc }}</div>
@@ -100,7 +123,7 @@ const services = [
   { id: 2, icon: '🏟️', name: '找场地', desc: '优质网球场馆' },
   { id: 3, icon: '📅', name: '订场', desc: '在线预约场地' },
   { id: 4, icon: '🎾', name: '约球', desc: '球友即时约战' },
-  { id: 5, icon: '🏆', name: '赛事', desc: '精彩赛事活动' },
+  { id: 5, icon: '🏆', name: '赛事', desc: '精彩赛事活动', featured: true },
   { id: 6, icon: '👶', name: '青训', desc: '青少年网球培训' }
 ]
 
@@ -217,10 +240,7 @@ body {
 .banner {
   margin-top: 60px;
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  min-height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 680px;
   position: relative;
   overflow: hidden;
 }
@@ -228,10 +248,10 @@ body {
 .banner::before {
   content: '';
   position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 600px;
-  height: 600px;
+  top: -30%;
+  right: -10%;
+  width: 700px;
+  height: 700px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 50%;
 }
@@ -239,31 +259,155 @@ body {
 .banner::after {
   content: '';
   position: absolute;
-  bottom: -30%;
-  left: -10%;
-  width: 400px;
-  height: 400px;
+  bottom: -20%;
+  left: -5%;
+  width: 500px;
+  height: 500px;
   background: rgba(255, 255, 255, 0.03);
   border-radius: 50%;
 }
 
-.banner-content {
-  text-align: center;
-  color: white;
+.banner-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  position: relative;
   z-index: 1;
-  padding: 20px;
+}
+
+/* 左侧二维码 */
+.banner-left {
+  flex-shrink: 0;
+}
+
+.banner-left .qr-card {
+  background: white;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.banner-left .qr-card img {
+  width: 150px;
+  height: 150px;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.banner-left .qr-label {
+  color: var(--primary-color);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 中间文字 */
+.banner-center {
+  flex: 1;
+  text-align: center;
+}
+
+.banner-content {
+  color: white;
 }
 
 .banner-content h1 {
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.banner-content h1 .highlight {
+  color: #7fff7f;
+  text-shadow: 0 0 30px rgba(127, 255, 127, 0.4);
 }
 
 .banner-content p {
-  font-size: 20px;
+  font-size: 22px;
+  opacity: 0.95;
+  margin-bottom: 30px;
+}
+
+.banner-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.banner-tags .tag {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 15px;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.banner-tags .tag:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* 右侧图片区域 */
+.banner-right {
+  flex-shrink: 0;
+}
+
+.banner-images {
+  perspective: 1000px;
+}
+
+.img-stack {
+  position: relative;
+  width: 280px;
+  height: 400px;
+}
+
+.phone-img {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  transition: all 0.4s ease;
+}
+
+.phone-img.img-1 {
+  width: 180px;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  transform: rotate(-8deg);
+}
+
+.phone-img.img-2 {
+  width: 180px;
+  top: 40px;
+  left: 50px;
+  z-index: 2;
+  transform: rotate(0deg);
   opacity: 0.9;
+}
+
+.phone-img.img-3 {
+  width: 180px;
+  top: 80px;
+  left: 100px;
+  z-index: 1;
+  transform: rotate(8deg);
+  opacity: 0.8;
+}
+
+.phone-img:hover {
+  z-index: 10;
+  transform: scale(1.05) rotate(0deg) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
 }
 
 /* 服务区域 */
@@ -292,8 +436,24 @@ body {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+}
+
+@media (max-width: 992px) {
+  .service-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-card.featured {
+    grid-column: span 2;
+  }
 }
 
 .service-card {
@@ -301,14 +461,39 @@ body {
   padding: 30px 20px;
   border-radius: 12px;
   text-align: center;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 83, 53, 0.15);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(0, 83, 53, 0.2);
+}
+
+/* 赛事卡片突出显示 */
+.service-card.featured {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  grid-column: span 2;
+  padding: 40px 30px;
+}
+
+.service-card.featured .service-icon {
+  font-size: 56px;
+}
+
+.service-card.featured .service-name {
+  color: white;
+  font-size: 22px;
+}
+
+.service-card.featured .service-desc {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+}
+
+.service-card.featured:hover {
+  transform: translateY(-10px) scale(1.03);
 }
 
 .service-icon {
@@ -345,12 +530,13 @@ body {
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .activity-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 30px rgba(0, 83, 53, 0.15);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 83, 53, 0.2);
 }
 
 .activity-image {
@@ -462,8 +648,17 @@ body {
 
 /* 响应式 */
 @media (max-width: 992px) {
-  .service-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .banner-container {
+    padding: 50px 30px;
+    gap: 40px;
+  }
+
+  .banner-content h1 {
+    font-size: 42px;
+  }
+
+  .banner-content p {
+    font-size: 18px;
   }
 
   .activity-grid {
@@ -492,6 +687,16 @@ body {
     gap: 20px;
   }
 
+  .banner-container {
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 30px;
+  }
+
+  .banner-left {
+    text-align: center;
+  }
+
   .banner-content h1 {
     font-size: 32px;
   }
@@ -500,8 +705,42 @@ body {
     font-size: 16px;
   }
 
-  .service-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .banner-tags {
+    justify-content: center;
+  }
+
+  .banner-tags .tag {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .banner-right {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .img-stack {
+    width: 200px;
+    height: 300px;
+  }
+
+  .phone-img.img-1 {
+    width: 140px;
+    top: 0;
+    left: 0;
+  }
+
+  .phone-img.img-2 {
+    width: 140px;
+    top: 30px;
+    left: 30px;
+  }
+
+  .phone-img.img-3 {
+    width: 140px;
+    top: 60px;
+    left: 60px;
   }
 
   .activity-grid {
